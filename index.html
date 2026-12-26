@@ -133,9 +133,6 @@ img{max-width:100%;display:block}
 #cover button{margin-top:34px;border:0;border-radius:999px;padding:17px 30px;background:var(--rose);color:#fff;font-family:var(--font-sans);font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px rgba(122,40,30,.35)}
 #cover button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-.am{padding:14px 20px 0}
-.am iframe{display:block;width:100%;max-width:440px;height:175px;border:0;margin:0 auto;border-radius:12px;overflow:hidden;background:transparent}
-
 /* ---------- Блок хозяев ---------- */
 #names{padding:25px 20px;text-align:center;position:relative;overflow:hidden}
 #names .role{font-family:var(--font-sans);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
@@ -257,9 +254,6 @@ const CONFIG = {
     <div class="song-frame"><div id="yt"></div></div>
   </div>
 </section>
-
-<!-- ===== ПЕСНЯ «Туған күн кешінде» (плеер Apple Music) ===== -->
-<div class="am"><iframe id="am" title="Туған күн кешінде — Apple Music" height="175" loading="lazy" allow="autoplay *; encrypted-media *; clipboard-write" src="https://embed.music.apple.com/kz/song/1729721909?l=ru"></iframe></div>
 
 <!-- ===== 1. ТЕКСТ ПРИГЛАШЕНИЯ ===== -->
 <section class="section" style="padding-top:16px">
@@ -442,11 +436,7 @@ if(CONFIG.youtube.length){
   const loadYT=()=>{ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s); };
   fetch(CONFIG.music,{method:'HEAD'}).then(r=>{ if(!r.ok) loadYT(); }).catch(loadYT);
 }
-/* Нажали на плеер Apple — мелодия замолкает; нажали ♪ — останавливается плеер */
-const amFrame=document.getElementById('am'); let amUsed=false;
-setInterval(()=>{ if(document.activeElement===amFrame && !amUsed){ amUsed=true; audio.pause(); setPlaying(false); } },250);
 function toggleMusic(){
-  if(audio.paused && amUsed){ amFrame.src=amFrame.src; amFrame.blur(); amUsed=false; }
   if(ytOn){
     if(ytPlayer.getPlayerState()===1) ytPlayer.pauseVideo();
     else { wantSong=true; document.getElementById('song').scrollIntoView({block:'center'}); ytPlayer.playVideo(); }
